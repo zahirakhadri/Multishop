@@ -1,0 +1,214 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Invoice</title>
+    <style>
+      body {
+        font-family: Inter, Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 30px;
+        color: #1f2937;
+      }
+
+      .invoice {
+        max-width: 900px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 26px;
+      }
+
+      .meta {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+        color: #6b7280;
+      }
+
+      .meta div {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .section-title {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #9ca3af;
+        margin-bottom: 10px;
+      }
+
+      .info-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+      }
+
+      .info-list div {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .table {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .table-head,
+      .table-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        padding: 10px 0;
+        align-items: center;
+      }
+
+      .table-head {
+        font-size: 12px;
+        font-weight: 600;
+        color: #6b7280;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .table-row {
+        border-bottom: 1px solid #f1f1f1;
+        font-size: 13px;
+      }
+
+      .product-name {
+        font-weight: 500;
+      }
+
+      .product-meta {
+        font-size: 11px;
+        color: #9ca3af;
+      }
+
+      .summary {
+        margin-left: auto;
+        width: 280px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .summary div {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .summary .total {
+        font-size: 18px;
+        font-weight: bold;
+        border-top: 2px solid #111;
+        padding-top: 10px;
+      }
+
+      .footer {
+        text-align: center;
+        font-size: 12px;
+        color: #9ca3af;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .card {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="invoice">
+      <div class="card header">
+        <div>
+          <h1 class="brand-name"></h1>
+          <small class="sku"></small>
+        </div>
+
+        <div class="meta">
+          <div><span>Date</span><span class="date"></span></div>
+          <div><span>Status</span><span class="status"></span></div>
+          <div><span>Order</span><span class="order"></span></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="section-title">Customer</div>
+          <div class="info-list customer">
+            <div>
+              <span>Username</span><span class="customer_username"></span>
+            </div>
+            <div><span>ID</span><span class="customer_id"></span></div>
+            <div><span>Status</span><span class="customer_status"></span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Shipping</div>
+          <div class="info-list shipping"></div>
+        </div>
+      </div>
+
+      <div class="card table">
+        <div class="table-head">
+          <div>Product</div>
+          <div>Qty</div>
+          <div>Unit</div>
+          <div>Total</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="summary">
+          <div><span>Subtotal</span><span class="subtotal"></span></div>
+          <div><span>Tax Fee</span><span class="tax"></span></div>
+          <div><span>Shipping Fee</span><span class="shipping_fee"></span></div>
+          <div><span>Discount</span><span class="discount"></span></div>
+          <div class="total">
+            <span>Total</span><span class="total_value"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="stamp"></div>
+        <p class="system"></p>
+      </div>
+    </div>
+  </body>
+</html>
